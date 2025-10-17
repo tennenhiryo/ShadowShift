@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シャドウ・シフト (Shadow Shift)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <h1>シャドウ・シフト</h1>
+    
+    <div id="gameArea">
+      <div id="targetShadow"></div> 
+      
+      <div id="layerContainer">
+        <div id="layer1" class="layer"></div> 
+        <div id="layer2" class="layer"></div>
+      </div>
+    </div>
+    
+    <div id="controls">
+      <p id="message">レイヤーを選択して動かしてください。</p>
+      
+      <label>
+        <input type="radio" name="activeLayer" value="layer1" checked> レイヤー1 (青)
+      </label>
+      <label>
+        <input type="radio" name="activeLayer" value="layer2"> レイヤー2 (赤)
+      </label>
+      
+      <div id="moveButtons">
+        <button data-dir="up">⬆️ 上</button>
+        <button data-dir="left">⬅️ 左</button>
+        <button data-dir="right">➡️ 右</button>
+        <button data-dir="down">⬇️ 下</button>
+        </div>
+      
+      <button id="checkButton">判定</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

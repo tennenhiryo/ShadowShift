@@ -1,0 +1,101 @@
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 30px;
+  background-color: #f8f8f8;
+}
+
+#container {
+  max-width: 400px;
+  text-align: center;
+}
+
+#gameArea {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 20px auto;
+  border: 2px dashed #999;
+  background-color: #eee;
+  overflow: hidden; /* レイヤーがはみ出さないように */
+}
+
+/* ターゲットの完成形（影） */
+#targetShadow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15; /* 薄く表示してガイドにする */
+  /* --- STAGE 1 のターゲット形状 --- */
+  background: 
+    /* L字型 */
+    linear-gradient(to right, #000 0, #000 33%, transparent 33%, transparent 100%),
+    linear-gradient(to bottom, transparent 33%, #000 33%, #000 66%, transparent 66%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+
+#layerContainer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  /* 仮想的なグリッド線を表示 */
+  background-image: linear-gradient(to right, #ccc 1px, transparent 1px),
+                    linear-gradient(to bottom, #ccc 1px, transparent 1px);
+  background-size: 50px 50px; /* 6x6 グリッドを想定し、300px/6=50px */
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s; /* マスの移動を滑らかに */
+  
+  /* レイヤー内の図形を半透明で描画 */
+  opacity: 0.7;
+  mix-blend-mode: multiply; /* 色が重なると濃くなる効果（モダンブラウザ対応） */
+}
+
+#layer1 {
+  /* 青いT字型 */
+  background: 
+    linear-gradient(to right, transparent 33%, blue 33%, blue 66%, transparent 66%), 
+    linear-gradient(to top, transparent 66%, blue 66%, blue 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 10;
+}
+
+#layer2 {
+  /* 赤いI字型 */
+  background: 
+    linear-gradient(to bottom, red 0, red 33%, transparent 33%, transparent 100%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 20;
+}
+
+#controls {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+#moveButtons button {
+  padding: 10px;
+  margin: 5px;
+  font-size: 1em;
+  width: 80px;
+}
+
+#checkButton {
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 1.2em;
+}
